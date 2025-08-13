@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Arama</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .search-container {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+        .search-type-toggle {
+            margin-bottom: 20px;
+        }
+        .result-card {
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+        .result-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container search-container">
+        <h2 class="text-center mb-4">Task Arama</h2>
+        
+        <div class="search-type-toggle text-center">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-primary active" id="taskSearchBtn">Task Ara</button>
+                <button type="button" class="btn btn-outline-primary" id="projectSearchBtn">Proje Ara</button>
+            </div>
+        </div>
+
+        <div class="input-group mb-4">
+            <input type="text" class="form-control" id="searchInput" placeholder="Arama yapmak için yazın...">
+            <button class="btn btn-primary" type="button" id="searchButton">Ara</button>
+        </div>
+
+        <div id="results" class="row"></div>
+    </div>
+
+    <script>
+        let currentSearchType = 'task';
+
+        document.getElementById('taskSearchBtn').addEventListener('click', () => {
+            currentSearchType = 'task';
+            document.getElementById('taskSearchBtn').classList.add('active');
+            document.getElementById('projectSearchBtn').classList.remove('active');
+            document.getElementById('searchInput').placeholder = 'Task aramak için yazın...';
+        });
+
+        document.getElementById('projectSearchBtn').addEventListener('click', () => {
+            currentSearchType = 'project';
+            document.getElementById('projectSearchBtn').classList.add('active');
+            document.getElementById('taskSearchBtn').classList.remove('active');
+            document.getElementById('searchInput').placeholder = 'Proje adına göre task aramak için yazın...';
+        });
+
+        function search() {
+            const query = document.getElementById('searchInput').value;
+            if (!query) return;
+
+            const endpoint = currentSearchType === 'task' 
+                ? `/api/tasks/search?query=${encodeURIComponent(query)}`
+                : `/api/tasks/search/by-project?projectName=${encodeURIComponent(query)}`;
+
+            fetch(endpoint)
+                .then(response => response.json())
+                .then(tasks => {
+                    const resultsDiv = document.getElementById('results');
+                    resultsDiv.innerHTML = '';
+
+                    if (tasks.length === 0) {
+                        resultsDiv.innerHTML = '<div class="col-12 text-center">Sonuç bulunamadı</div>';
+                        return;
+                    }
+
+                    tasks.forEach(task => {
+                        const taskCard = document.createElement('div');
+                        taskCard.className = 'col-md-6 mb-3';
+                        taskCard.innerHTML = `
+                            <div class="card result-card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">${task.title}</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">Task ID: ${task.taskId}</h6>
+                                    <p class="card-text">${task.description}</p>
+                                    <div class="mt-2">
+                                        <span class="badge bg-primary">${task.status}</span>
+                                        <span class="badge bg-secondary">Story Points: ${task.storyPoints}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        resultsDiv.appendChild(taskCard);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('results').innerHTML = 
+                        '<div class="col-12 text-center text-danger">Bir hata oluştu</div>';
+                });
+        }
+
+        document.getElementById('searchButton').addEventListener('click', search);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') search();
+        });
+    </script>
+</body>
+</html> 

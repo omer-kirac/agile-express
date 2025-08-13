@@ -1,0 +1,366 @@
+{
+	"info": {
+		"_postman_id": "sprint-service-test",
+		"name": "Sprint Service Test Collection",
+		"description": "Sprint Service API testleri için hazırlanmış collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Sprint CRUD Operations",
+			"item": [
+				{
+					"name": "1. Create Sprint - Backend API",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sprintName\": \"Sprint 1 - Backend API Development\",\n    \"startDate\": \"2024-01-15\",\n    \"endDate\": \"2024-01-29\",\n    \"status\": \"PLANNED\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints"]
+						}
+					}
+				},
+				{
+					"name": "2. Create Sprint - Frontend UI",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sprintName\": \"Sprint 2 - Frontend UI Components\",\n    \"startDate\": \"2024-01-30\",\n    \"endDate\": \"2024-02-13\",\n    \"activeTaskIds\": [\"TASK-101\", \"TASK-102\", \"TASK-103\"],\n    \"backlogTaskIds\": [\"TASK-201\", \"TASK-202\"],\n    \"status\": \"IN_PROGRESS\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints"]
+						}
+					}
+				},
+				{
+					"name": "3. Create Sprint - Database Optimization",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sprintName\": \"Sprint 3 - Database Optimization\",\n    \"startDate\": \"2024-02-14\",\n    \"endDate\": \"2024-02-28\",\n    \"activeTaskIds\": [\"TASK-301\", \"TASK-302\"],\n    \"backlogTaskIds\": [\"TASK-401\", \"TASK-402\", \"TASK-403\", \"TASK-404\"],\n    \"status\": \"PLANNED\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints"]
+						}
+					}
+				},
+				{
+					"name": "4. Create Sprint - Completed Project Setup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sprintName\": \"Sprint 0 - Project Setup\",\n    \"startDate\": \"2024-01-01\",\n    \"endDate\": \"2024-01-14\",\n    \"activeTaskIds\": [],\n    \"backlogTaskIds\": [],\n    \"status\": \"COMPLETED\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints"]
+						}
+					}
+				},
+				{
+					"name": "Get All Sprints",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints"]
+						}
+					}
+				},
+				{
+					"name": "Get Sprint by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Sprint",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sprintName\": \"Sprint 1 - Backend API Development (Updated)\",\n    \"status\": \"IN_PROGRESS\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Sprint",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/4",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "4"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Sprint Queries",
+			"item": [
+				{
+					"name": "Get Sprints by Status - PLANNED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/status/PLANNED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "status", "PLANNED"]
+						}
+					}
+				},
+				{
+					"name": "Get Sprints by Status - IN_PROGRESS",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/status/IN_PROGRESS",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "status", "IN_PROGRESS"]
+						}
+					}
+				},
+				{
+					"name": "Get Active Sprints",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/active",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "active"]
+						}
+					}
+				},
+				{
+					"name": "Search Sprints by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/search?keyword=Backend",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "search"],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "Backend"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Sprints Active on Date",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/active-on-date?date=2024-01-20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "active-on-date"],
+							"query": [
+								{
+									"key": "date",
+									"value": "2024-01-20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Overdue Sprints",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/overdue",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "overdue"]
+						}
+					}
+				},
+				{
+					"name": "Get Sprint Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1/stats",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1", "stats"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Sprint Status Management",
+			"item": [
+				{
+					"name": "Change Sprint Status to IN_PROGRESS",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1/status?status=IN_PROGRESS",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1", "status"],
+							"query": [
+								{
+									"key": "status",
+									"value": "IN_PROGRESS"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Change Sprint Status to COMPLETED",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/2/status?status=COMPLETED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "2", "status"],
+							"query": [
+								{
+									"key": "status",
+									"value": "COMPLETED"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Task Management",
+			"item": [
+				{
+					"name": "Add Active Task to Sprint",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1/tasks?taskId=TASK-999&isActive=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1", "tasks"],
+							"query": [
+								{
+									"key": "taskId",
+									"value": "TASK-999"
+								},
+								{
+									"key": "isActive",
+									"value": "true"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Backlog Task to Sprint",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1/tasks?taskId=TASK-888&isActive=false",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1", "tasks"],
+							"query": [
+								{
+									"key": "taskId",
+									"value": "TASK-888"
+								},
+								{
+									"key": "isActive",
+									"value": "false"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Remove Task from Sprint",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/sprints/1/tasks/TASK-101",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "sprints", "1", "tasks", "TASK-101"]
+						}
+					}
+				}
+			]
+		}
+	]
+} 
