@@ -1,0 +1,27 @@
+spring.application.name=sprint-service
+server.port=8082
+
+#postgresql
+spring.jpa.hibernate.ddl-auto=update
+spring.datasource.url=jdbc:postgresql://localhost:5432/sprint
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_DATABASE_PASSWORD
+spring.datasource.driverClassName=org.postgresql.Driver
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+#spring data jpa
+spring.data.jpa.repositories.enabled=true
+spring.jpa.show-sql=true
+spring.jpa.database=mysql
+
+#jwt
+jwt.secret=YOUR_JWT_SECRET_KEY_HERE_MINIMUM_256_BITS
+
+#Redis
+spring.redis.host=localhost
+spring.redis.port=6379
+
+#Kafka
+kafka.bootstrap-servers=localhost:9092
+kafka.consumer.group-id=sprint-service-group
+kafka.consumer.auto-offset-reset=earliest

@@ -23,7 +23,6 @@ import java.util.Arrays;
 public class SecurityConfig {
 
 
-
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -53,7 +52,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/**").permitAll()
+                        .requestMatchers("/api/v1/auth/login", "/api/v1/auth/verify", "/api/v1/auth/refresh").permitAll()
                         .requestMatchers("/api/v1/ldap/**").permitAll()
                         .requestMatchers("/oauth2/**", "/login/oauth2/**").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS).permitAll()
@@ -61,7 +60,7 @@ public class SecurityConfig {
                 )
                 .formLogin(form -> form.disable())
                 .oauth2Login(oauth2 -> oauth2
-                    .successHandler(oAuth2SuccessHandler)
+                        .successHandler(oAuth2SuccessHandler)
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

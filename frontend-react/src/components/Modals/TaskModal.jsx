@@ -278,17 +278,10 @@ const TaskModal = ({ isOpen, onClose, onSave, onDelete, projectId, sprintId, tas
                 <button
                   type="button"
                   className="btn btn-danger"
-                  onClick={async () => {
-                    try {
-                      await taskService.deleteTask(task.id);
-                      if (onDelete) {
-                        onDelete(task.id);
-                      }
+                  onClick={() => {
+                    if (onDelete) {
+                      onDelete(task.id);
                       onClose();
-                    } catch (error) {
-                      setErrors({
-                        submit: error.message || 'Task silinirken bir hata oluştu'
-                      });
                     }
                   }}
                 >

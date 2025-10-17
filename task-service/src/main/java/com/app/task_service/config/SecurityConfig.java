@@ -69,9 +69,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/v1/tasks/{id}")
                         .hasAnyRole(ROLE_ADMIN, ROLE_PROJECT_MANAGER, ROLE_TEAM_LEADER)
 
-                        // Task silme endpointi - sadece admin
+                        // Task silme endpointi - sadece admin ve project manager
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/tasks/{id}")
-                        .hasRole(ROLE_ADMIN)
+                        .hasAnyRole(ROLE_ADMIN, ROLE_PROJECT_MANAGER)
 
                         // Task durumu güncelleme endpointi - tüm roller
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/tasks/{taskId}/status")

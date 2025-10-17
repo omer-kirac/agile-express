@@ -431,6 +431,7 @@ const Board = () => {
             color="#64748b"
             tasks={tasks.filter(task => task.status === 'BACKLOG')}
             members={members}
+            onDelete={handleDeleteTask}
           />
           <Column
             id="TODO"
@@ -438,6 +439,7 @@ const Board = () => {
             color="#e11d48"
             tasks={tasks.filter(task => task.status === 'TODO')}
             members={members}
+            onDelete={handleDeleteTask}
           />
           <Column
             id="IN_PROGRESS"
@@ -445,6 +447,7 @@ const Board = () => {
             color="#f59e0b"
             tasks={tasks.filter(task => task.status === 'IN_PROGRESS')}
             members={members}
+            onDelete={handleDeleteTask}
           />
           <Column
             id="IN_REVIEW"
@@ -452,6 +455,7 @@ const Board = () => {
             color="#6366f1"
             tasks={tasks.filter(task => task.status === 'IN_REVIEW')}
             members={members}
+            onDelete={handleDeleteTask}
           />
           <Column
             id="DONE"
@@ -459,6 +463,7 @@ const Board = () => {
             color="#22c55e"
             tasks={tasks.filter(task => task.status === 'DONE')}
             members={members}
+            onDelete={handleDeleteTask}
           />
         </div>
       </DragDropContext>

@@ -4,7 +4,7 @@ import TaskModal from '../Modals/TaskModal';
 import { taskService } from '../../services/api';
 import './TaskCard.css';
 
-const TaskCard = ({ task, index, projectId, sprintId, members }) => {
+const TaskCard = ({ task, index, projectId, sprintId, members, onDelete }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState(null);
 
@@ -99,6 +99,10 @@ const TaskCard = ({ task, index, projectId, sprintId, members }) => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleTaskUpdate}
+        onDelete={() => {
+          onDelete(task.id);
+          setIsModalOpen(false);
+        }}
         projectId={projectId}
         sprintId={sprintId}
         task={task}

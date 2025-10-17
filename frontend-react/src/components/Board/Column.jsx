@@ -2,7 +2,7 @@ import TaskCard from './TaskCard';
 import { Droppable } from '@hello-pangea/dnd';
 import './Column.css';
 
-const Column = ({ id, title, color, tasks, members }) => {
+const Column = ({ id, title, color, tasks, members, onDelete }) => {
   return (
     <div className="column">
       <div className="column-header" style={{ borderTopColor: color }}>
@@ -24,6 +24,7 @@ const Column = ({ id, title, color, tasks, members }) => {
                 projectId={task.projectId} 
                 sprintId={task.sprintId}
                 members={members}
+                onDelete={onDelete}
               />
             ))}
             {provided.placeholder}
